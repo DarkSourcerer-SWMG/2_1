@@ -6,13 +6,21 @@
   const answer = document.getElementById('answer')
 
   example.addEventListener("click", function () {
-    fetch('https://jsonplaceholder.typicode.com/posts')
-      .then(response => response.json())
-      .then(array => {
-        console.log(array)
-        answer.innerHTML = JSON.stringify(array);
+    fetch("https://jsonplaceholder.typicode.com/posts")
+      .then((response) => response.json())
+      .then((posts) => {
+        let html = "<ul>";
+        posts.forEach((post) => {
+          html += `<li><strong>${post.title}</strong><br>${post.body}</li>`;
+        });
+        html += "</ul>";
+        answer.innerHTML = html;
       })
-  })
+      .catch((error) => {
+        answer.innerHTML = "Błąd podczas pobierania danych.";
+        console.error(error);
+      });
+  });
 
   cw1.addEventListener("click", function () {
     //TODO
