@@ -6,6 +6,8 @@
   const answer = document.getElementById('answer')
 
   example.addEventListener("click", function () {
+    answer.innerHTML = 'Loading...';
+    setTimeout(() => {
     fetch("https://jsonplaceholder.typicode.com/posts")
       .then((response) => response.json())
       .then((posts) => {
@@ -20,6 +22,7 @@
         answer.innerHTML = "Błąd podczas pobierania danych.";
         console.error(error);
       });
+      }, 1500);
   });
 
   cw1.addEventListener("click", function () {
