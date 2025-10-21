@@ -42,7 +42,29 @@
   });
 
   cw2.addEventListener("click", function () {
-    //TODO
+    const answer = document.getElementById('answer');
+    answer.innerHTML = 'Processing...';
+    const nowyPost = {
+      title: 'Przykładowy nowy post',
+      body: 'To jest treść nowego posta',
+      userId: 1
+    };
+
+    fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(nowyPost)
+    })
+    .then(response => response.json())
+    .then(data => {
+      answer.innerHTML = `Dodano nowy post o ID = ${data.id}`;
+    })
+    .catch(error => {
+      answer.innerHTML = 'Błąd podczas dodawania posta.';
+      console.error(error);
+    });
   });
 
   cw3.addEventListener("click", function () {
