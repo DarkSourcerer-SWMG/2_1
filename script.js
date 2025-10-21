@@ -26,15 +26,27 @@
   });
 
   cw1.addEventListener("click", function () {
-    //TODO
-  })
+      fetch('https://jsonplaceholder.typicode.com/posts/1')
+        .then(response => response.json())
+        .then(post => {
+          const html = `
+            <ul>
+              <li><strong>${post.title}</strong><br>${post.body}</li>
+            </ul>`;
+          answer.innerHTML = html;
+        })
+        .catch(error => {
+          answer.innerHTML = 'Błąd podczas pobierania posta.';
+          console.error(error);
+        });
+  });
 
   cw2.addEventListener("click", function () {
     //TODO
-  })
+  });
 
   cw3.addEventListener("click", function () {
     //TODO
-  })
+  });
 
 })();
